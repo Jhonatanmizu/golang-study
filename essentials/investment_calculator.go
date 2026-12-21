@@ -50,4 +50,8 @@ func main() {
 	// Print the exchange rate
 	fmt.Println("Exchange rate: ", exchange_rate)
 	fmt.Println("Total Returns in USD: ", totalReturns/exchange_rate)
+
+	inflationRate := 10.0
+	realTotalReturns := totalReturns / math.Pow(1+inflationRate/100, years)
+	fmt.Println("Real Total Returns: ", realTotalReturns)
 }
