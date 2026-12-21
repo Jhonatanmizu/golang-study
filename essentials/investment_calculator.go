@@ -38,7 +38,10 @@ func main() {
 	var amount float64 = get_amount()
 	var expectedReturnRate float64 = get_expected_return_rate()
 	var years float64 = get_years()
+	// Shortcut to assign variable of type infered by go
+	name := ""
 
+	fmt.Println("Your name is %s", name)
 	var totalReturns float64 = calculate_investment_returns(amount, years, expectedReturnRate)
 	fmt.Println("Total Returns: ", totalReturns)
 }
