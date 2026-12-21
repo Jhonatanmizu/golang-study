@@ -35,14 +35,19 @@ func calculate_investment_returns(investmentAmount float64, years float64, inter
 }
 
 func main() {
-	 amount := get_amount()
-	 expectedReturnRate := get_expected_return_rate()
-	 years := get_years()
+	// Not be able to change the value of a constant
+	const exchange_rate = 4.5
+	amount := get_amount()
+	expectedReturnRate := get_expected_return_rate()
+	years := get_years()
 	// Shortcut to assign variable of type infered by go
 	name := "Jhonatan"
 
-
 	fmt.Println("Your name is", name)
-	var totalReturns float64 = calculate_investment_returns(amount, years, expectedReturnRate)
+	totalReturns := calculate_investment_returns(amount, years, expectedReturnRate)
 	fmt.Println("Total Returns: ", totalReturns)
+
+	// Print the exchange rate
+	fmt.Println("Exchange rate: ", exchange_rate)
+	fmt.Println("Total Returns in USD: ", totalReturns/exchange_rate)
 }
