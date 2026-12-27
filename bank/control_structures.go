@@ -5,81 +5,11 @@ import (
 	"fmt"
 	"math"
 	"os"
-	"os/exec"
-	"runtime"
 	"strconv"
 	"strings"
 )
 
 var balance = 1000.0
-
-func clearScreen() {
-	var cmd *exec.Cmd
-	if runtime.GOOS == "windows" {
-		cmd = exec.Command("cmd", "/c", "cls")
-	} else {
-		cmd = exec.Command("clear")
-	}
-	cmd.Stdout = os.Stdout
-	cmd.Stderr = os.Stderr
-	if err := cmd.Run(); err != nil {
-		fmt.Fprintf(os.Stderr, "Unable to clear the screen: %v\n", err)
-	}
-}
-
-func controlStructures() {
-	age := 20
-	if age >= 18 {
-		fmt.Println("You are an adult.")
-	} else {
-		fmt.Println("You are a minor.")
-	}
-
-	dayOfWeek := 3
-	switch dayOfWeek {
-	case 1:
-		fmt.Println("Monday")
-	case 2:
-		fmt.Println("Tuesday")
-	case 3:
-		fmt.Println("Wednesday")
-	case 4:
-		fmt.Println("Thursday")
-	case 5:
-		fmt.Println("Friday")
-	case 6:
-		fmt.Println("Saturday")
-	case 7:
-		fmt.Println("Sunday")
-	default:
-		fmt.Println("Invalid day of the week.")
-	}
-
-	for i := 1; i <= 5; i++ {
-		fmt.Println("Iteration:", i)
-	}
-
-	count := 0
-	for count < 5 {
-		fmt.Println("Count:", count)
-		count++
-	}
-
-	for i := 1; i <= 10; i++ {
-		if i == 5 {
-			fmt.Println("Breaking the loop at iteration:", i)
-			break
-		}
-		fmt.Println("Iteration:", i)
-	}
-
-	for i := 1; i <= 10; i++ {
-		if i%2 == 0 {
-			continue
-		}
-		fmt.Println("Odd Iteration:", i)
-	}
-}
 
 func showMenu() {
 	fmt.Println("Menu:")
