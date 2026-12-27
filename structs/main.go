@@ -23,16 +23,12 @@ func (u *user) clearUserData() {
 	u.birthdate = ""
 }
 
-func main() {
-	user := user{
-		firstName: getUserData("Enter your first name: "),
-		lastName:  getUserData("Enter your last name: "),
-		birthdate: getUserData("Enter your birth date: "),
+func newUser(firstName, lastName, birthdate string) *user {
+	return &user{
+		firstName: firstName,
+		lastName:  lastName,
+		birthdate: birthdate,
 	}
-
-	user.printUserInfo()
-	user.clearUserData()
-	user.printUserInfo() // This will show cleared data
 }
 
 func getUserData(prompt string) string {
@@ -40,4 +36,15 @@ func getUserData(prompt string) string {
 	fmt.Print(prompt)
 	fmt.Scanln(&input)
 	return input
+}
+
+func main() {
+	firstName := getUserData("Enter your first name: ")
+	lastName := getUserData("Enter your last name: ")
+	birthdate := getUserData("Enter your birth date: ")
+	createUser := newUser(firstName, lastName, birthdate)
+
+	createUser.printUserInfo()
+	createUser.clearUserData()
+	createUser.printUserInfo() // This will show cleared data
 }
