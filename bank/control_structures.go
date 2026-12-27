@@ -11,6 +11,39 @@ import (
 
 var balance = 1000.0
 
+func readBalanceFromFile() {
+	file, err := os.Open("balance.txt")
+	if err != nil {
+		fmt.Println("Error opening balance file:", err)
+		return
+	}
+	defer file.Close()
+
+	scanner := bufio.NewScanner(file)
+	if scanner.Scan() {
+		balanceStr := strings.TrimSpace(scanner.Text())
+		balance, err = strconv.ParseFloat(balanceStr, 64)
+		if err != nil {
+			fmt.Println("Error parsing balance from file:", err)
+			balance = 1000.0 // Reset to default if parsing fails
+		}
+	}
+}
+
+func writeBalanceToFile() {
+	file, err := os.Create("balance.txt")
+	if err != nil {
+		fmt.Println("Error creating balance file:", err)
+		return
+	}
+	defer file.Close()
+
+	_, err = file.WriteString(fmt.Sprintf("%.2f", balance))
+	if err != nil {
+		fmt.Println("Error writing balance to file:", err)
+	}
+}
+
 func showMenu() {
 	fmt.Println("Menu:")
 	fmt.Println("What do you want to do?")
@@ -47,6 +80,7 @@ func handleOption(option int, scanner *bufio.Scanner) bool {
 		}
 		balance += amount
 		fmt.Printf("Deposited %.2f. New balance: %.2f\n", amount, balance)
+		writeBalanceToFile()
 	case 3:
 		fmt.Println("Type the amount you want to transfer:")
 		amount, ok := readAmount(scanner)
@@ -58,6 +92,7 @@ func handleOption(option int, scanner *bufio.Scanner) bool {
 			return true
 		}
 		balance -= amount
+		writeBalanceToFile()
 		fmt.Printf("Transferred %.2f. New balance: %.2f\n", amount, balance)
 	case 4:
 		fmt.Println("Type the amount you want to withdraw:")
@@ -70,6 +105,7 @@ func handleOption(option int, scanner *bufio.Scanner) bool {
 			return true
 		}
 		balance -= amount
+		writeBalanceToFile()
 		fmt.Printf("Withdrew %.2f. New balance: %.2f\n", amount, balance)
 	case 5:
 		fmt.Println("Exiting...")
@@ -81,6 +117,7 @@ func handleOption(option int, scanner *bufio.Scanner) bool {
 }
 
 func main() {
+	readBalanceFromFile()
 	scanner := bufio.NewScanner(os.Stdin)
 
 	for {
