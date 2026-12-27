@@ -13,14 +13,14 @@ func main() {
 		Birthdate: getUserData("Enter your birth date: "),
 	}
 
-	printUserInfo(user)
+	printUserInfo(&user)
 }
 
-func printUserInfo(user users.User) {
+func printUserInfo(u *users.User) {
 	fmt.Printf("User Information:\n")
-	fmt.Printf("First Name: %s\n", user.FirstName)
-	fmt.Printf("Last Name: %s\n", user.LastName)
-	fmt.Printf("Birthdate: %s\n", user.Birthdate)
+	fmt.Printf("First Name: %s\n", u.FirstName)
+	fmt.Printf("Last Name: %s\n", u.LastName)
+	fmt.Printf("Birthdate: %s\n", u.Birthdate)
 }
 
 func getUserData(prompt string) string {
