@@ -23,12 +23,23 @@ func (u *user) clearUserData() {
 	u.birthdate = ""
 }
 
-func newUser(firstName, lastName, birthdate string) *user {
+func newUser(firstName, lastName, birthdate string) (*user, bool) {
+
+	isNotEmpty := false
+
+	if firstName != "" || lastName != "" || birthdate != "" {
+		isNotEmpty = true
+	}
+
+	if !isNotEmpty {
+		fmt.Println("Error: All fields must be filled.")
+		return nil, true
+	}
 	return &user{
 		firstName: firstName,
 		lastName:  lastName,
 		birthdate: birthdate,
-	}
+	}, false
 }
 
 func getUserData(prompt string) string {
@@ -42,7 +53,11 @@ func main() {
 	firstName := getUserData("Enter your first name: ")
 	lastName := getUserData("Enter your last name: ")
 	birthdate := getUserData("Enter your birth date: ")
-	createUser := newUser(firstName, lastName, birthdate)
+	createUser, err := newUser(firstName, lastName, birthdate)
+
+	if err {
+		return
+	}
 
 	createUser.printUserInfo()
 	createUser.clearUserData()
